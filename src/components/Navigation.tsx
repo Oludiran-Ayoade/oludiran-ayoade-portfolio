@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 import { Menu, X } from "lucide-react";
 
 const Navigation = () => {
@@ -63,8 +64,9 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* CTA Button - Desktop */}
-          <div className="hidden md:block">
+          {/* Desktop Controls */}
+          <div className="hidden md:flex items-center space-x-4">
+            <ThemeToggle />
             <Button 
               onClick={() => scrollToSection("#contact")}
               className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow-primary transition-all duration-300 hover:scale-105"
@@ -99,10 +101,11 @@ const Navigation = () => {
                   {item.label}
                 </button>
               ))}
-              <div className="px-3 py-2">
+              <div className="px-3 py-2 flex gap-2">
+                <ThemeToggle />
                 <Button 
                   onClick={() => scrollToSection("#contact")}
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+                  className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
                 >
                   Get In Touch
                 </Button>

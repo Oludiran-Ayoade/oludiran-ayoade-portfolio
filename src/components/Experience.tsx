@@ -73,7 +73,7 @@ const Experience = () => {
   return (
     <section id="experience" className="py-20 bg-muted/20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-accent bg-clip-text text-transparent">
             Work Experience
           </h2>
@@ -86,7 +86,8 @@ const Experience = () => {
           {experiences.map((exp, index) => (
             <Card 
               key={index} 
-              className="bg-card hover:bg-card/80 border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-elegant group relative overflow-hidden"
+              className="bg-card hover:bg-card/80 border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-card hover:scale-[1.02] group relative overflow-hidden animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
               {exp.current && (
                 <div className="absolute top-0 right-0 bg-gradient-primary text-primary-foreground px-3 py-1 text-xs font-medium rounded-bl-lg">
