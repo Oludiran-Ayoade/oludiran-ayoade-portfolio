@@ -125,7 +125,7 @@ const Hero = () => {
           </div>
 
           {/* Right: portrait frame + rotating badge */}
-          <div className="rise relative mx-auto w-full max-w-[420px]" style={{ animationDelay: ".4s" }}>
+          <div className="rise relative mx-auto w-full max-w-[440px]" style={{ animationDelay: ".4s" }}>
             <div className="relative rounded-[2rem] border border-primary/30 bg-card p-2.5 shadow-card">
               <div className="overflow-hidden rounded-[1.6rem]">
                 <img
@@ -134,7 +134,7 @@ const Hero = () => {
                   width={777}
                   height={1200}
                   loading="eager"
-                  className="aspect-[5/6] w-full object-cover object-top"
+                  className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
             </div>
