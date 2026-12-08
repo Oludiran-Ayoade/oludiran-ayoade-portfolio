@@ -1,101 +1,83 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { GraduationCap, School, BookOpen } from "lucide-react";
+import { GraduationCap, School } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const Education = () => {
   const education = [
     {
-      degree: "B. Eng Civil Engineering",
+      degree: "Master of Business Administration (MBA)",
+      institution: "Lead City University",
+      location: "Ibadan, Nigeria",
+      period: "Sep 2026 — Present",
+      type: "Postgraduate Degree",
+      icon: GraduationCap,
+      note: "",
+      inView: true,
+    },
+    {
+      degree: "B.Eng Civil Engineering",
       institution: "Covenant University",
       location: "Nigeria",
-      period: "2015 - 2020",
-      type: "University",
+      period: "2015 — 2020",
+      type: "Undergraduate Degree",
       icon: GraduationCap,
-      description: "Undergraduate degree in Civil Engineering with strong foundation in mathematics, problem-solving, and analytical thinking."
+      note: "Engineering foundation — analytical thinking, structural problem-solving. The transition into software came through self-learning, bootcamps and hands-on projects.",
+      inView: false,
     },
     {
-      degree: "Secondary Education",
+      degree: "Secondary School Certificate",
       institution: "Winners International College Oyo",
-      location: "Oyo State, Nigeria",
+      location: "Ibadan, Oyo State, Nigeria",
       period: "Secondary School",
-      type: "Secondary",
+      type: "Secondary School",
       icon: School,
-      description: "Completed secondary education with focus on sciences and mathematics."
+      note: "Focus on sciences and mathematics.",
+      inView: false,
     },
-    {
-      degree: "Primary Education",
-      institution: "Cornerstone Primary School",
-      location: "Oyo, Oyo State, Nigeria",
-      period: "Primary School",
-      type: "Primary",
-      icon: BookOpen,
-      description: "Foundation education with emphasis on core subjects and early academic development."
-    }
   ];
 
   return (
-    <section id="education" className="py-20 bg-muted/20">
+    <section id="education" className="py-[clamp(4.5rem,9vw,7.5rem)]">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-accent bg-clip-text text-transparent">
+        <Reveal>
+          <p className="section-tag">05 · Education</p>
+          <h2 className="mt-5 max-w-[16ch] text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.05]">
             Education
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            My academic journey that laid the foundation for my technical career
-          </p>
-        </div>
+        </Reveal>
 
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="mt-[clamp(2.2rem,5vw,3.5rem)] grid max-w-3xl gap-4 md:grid-cols-2">
           {education.map((edu, index) => (
-            <Card 
-              key={index} 
-              className="bg-card hover:bg-card/80 border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-elegant group"
-            >
-              <CardHeader className="pb-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 bg-gradient-primary rounded-full flex items-center justify-center group-hover:shadow-glow-primary transition-all duration-300 flex-shrink-0">
-                    <edu.icon className="h-7 w-7 text-primary-foreground" />
-                  </div>
-                  
-                  <div className="flex-1">
-                    <CardTitle className="text-xl font-bold text-card-foreground group-hover:text-primary transition-colors duration-300 mb-2">
-                      {edu.degree}
-                    </CardTitle>
-                    <div className="space-y-1">
-                      <p className="text-lg font-semibold text-primary">
-                        {edu.institution}
-                      </p>
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-sm text-muted-foreground">
-                        <span>{edu.location}</span>
-                        <span className="hidden sm:inline">•</span>
-                        <span>{edu.period}</span>
-                      </div>
-                    </div>
+            <Reveal key={index} delay={index * 80} className={edu.inView ? "md:col-span-2" : ""}>
+              <article className={`group flex h-full flex-col rounded-2xl border bg-card p-7 shadow-card transition-colors duration-300 hover:border-primary/50 ${
+                edu.inView ? "border-primary/40" : "border-border"
+              }`}>
+                <div className="flex items-start justify-between gap-3">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-gradient-primary group-hover:text-primary-foreground">
+                    <edu.icon className="h-5 w-5" />
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {edu.inView && (
+                      <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[0.78rem] text-accent">
+                        In view
+                      </span>
+                    )}
+                    <span className="chip">{edu.period}</span>
                   </div>
                 </div>
-              </CardHeader>
-              
-              <CardContent>
-                <p className="text-card-foreground/80 leading-relaxed">
-                  {edu.description}
+                <p className="mt-5 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  {edu.type}
                 </p>
-              </CardContent>
-            </Card>
+                <h3 className="mt-1.5 font-display text-xl font-bold leading-[1.15]">
+                  {edu.degree}
+                </h3>
+                <p className="mt-1.5 font-semibold text-accent">{edu.institution}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{edu.location}</p>
+                {edu.note && (
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{edu.note}</p>
+                )}
+              </article>
+            </Reveal>
           ))}
-        </div>
-
-        <div className="mt-16 text-center">
-          <Card className="bg-gradient-secondary border-border/50 max-w-2xl mx-auto">
-            <CardContent className="p-8">
-              <h3 className="text-2xl font-semibold mb-4 text-primary">
-                Academic Transition
-              </h3>
-              <p className="text-card-foreground/80 leading-relaxed">
-                While my formal education was in Civil Engineering, I successfully transitioned 
-                into software development through self-learning, bootcamps, and hands-on projects. 
-                This journey has given me a unique perspective on problem-solving and systematic thinking.
-              </p>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </section>

@@ -1,149 +1,161 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CalendarDays, MapPin } from "lucide-react";
+import { useState } from "react";
+import { Calendar, ChevronRight } from "lucide-react";
+import Reveal from "@/components/Reveal";
+
+const experiences = [
+  {
+    role: "Backend Developer",
+    company: "Aft Solutions",
+    location: "Remote",
+    period: "Apr 2026 — Aug 2026",
+    current: false,
+    bullets: [
+      "Developing and maintaining RESTful APIs using ASP.NET Core with Vertical Slice Architecture (VSA).",
+      "Implementing authentication and authorization systems using ASP.NET Identity and JWT.",
+      "Building clean, scalable backend features using Cortex.Mediator, Carter, and EF Core with PostgreSQL.",
+      "Writing structured, maintainable code following clean architecture principles and CQRS patterns.",
+    ],
+    tech: ["ASP.NET Core", "C#", "Entity Framework Core", "PostgreSQL", "Cortex.Mediator", "Carter", "JWT"],
+  },
+  {
+    role: "DSA Content Creator",
+    company: "Datacurve",
+    location: "Remote",
+    period: "Sep 2024 — Apr 2026",
+    current: false,
+    bullets: [
+      "Designed and developed complex DSA problems for students and professionals.",
+      "Created optimized solutions and detailed explanations for arrays, trees, graphs, and dynamic programming.",
+      "Collaborated with experts to tailor problem sets for coding interviews and competitive programming.",
+    ],
+    tech: ["JavaScript", "TypeScript"],
+  },
+  {
+    role: "Frontend Engineer",
+    company: "BoatCruize",
+    location: "Remote",
+    period: "Jul 2024 — Aug 2024",
+    current: false,
+    bullets: [
+      "Enhanced user experience and interface quality with Next.js and Sass.",
+      "Transformed wireframes into responsive, visually appealing UIs.",
+      "Tested APIs with Postman and collaborated with backend developers on integration.",
+    ],
+    tech: ["Next.js", "React.js", "Sass", "Postman"],
+  },
+  {
+    role: "MERN Stack Engineer Apprentice",
+    company: "SQI College of ICT",
+    location: "Oyo State, Nigeria",
+    period: "Jul 2023 — Jun 2024",
+    current: false,
+    bullets: [
+      "Built full-stack applications using MongoDB, Express.js, React.js, and Node.js.",
+      "Developed RESTful APIs and responsive UIs with React and Next.js.",
+      "Collaborated on projects involving advanced JavaScript, TypeScript, and API integration.",
+    ],
+    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Next.js", "TypeScript", "Axios"],
+  },
+  {
+    role: "Fullstack Engineer",
+    company: "Novy Systems",
+    location: "Nigeria",
+    period: "Jul 2023 — Aug 2023",
+    current: false,
+    bullets: [
+      "Contributed to backend development with PHP, Laravel, and MySQL for the \"Health Then More\" app.",
+      "Managed and optimized a WordPress website for performance and user experience.",
+      "Prepared technical reports documenting system architecture and API specifications.",
+    ],
+    tech: ["PHP", "Laravel", "MySQL", "WordPress"],
+  },
+  {
+    role: "Frontend Developer Intern",
+    company: "Cloudware Technologies",
+    location: "Nigeria",
+    period: "Aug 2022 — May 2023",
+    current: false,
+    bullets: [
+      "Developed responsive web interfaces using HTML, CSS, Bootstrap, and React.",
+      "Taught web design workshops, mentoring interns as they built their first projects.",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "React.js", "Bootstrap"],
+  },
+];
 
 const Experience = () => {
-  const experiences = [
-    {
-      title: "DSA Content Creator",
-      company: "Datacurve",
-      location: "Remote",
-      period: "Sep 2024 – Dec 2024",
-      current: true,
-      description: [
-        "Designed and developed complex data structures and algorithms (DSA) problems for students and professionals",
-        "Created optimized solutions and detailed explanations for topics like arrays, trees, graphs, and dynamic programming",
-        "Collaborated with experts to tailor problem sets for coding interviews and competitive programming"
-      ],
-      technologies: ["JavaScript", "TypeScript"]
-    },
-    {
-      title: "Frontend Engineer",
-      company: "BoatCruize",
-      location: "Remote",
-      period: "Jul 2024 – Aug 2024",
-      current: false,
-      description: [
-        "Enhanced user experience and interface using Next.js and Sass",
-        "Transformed wireframes into responsive, visually appealing UIs",
-        "Conducted API testing with Postman and collaborated with backend developers for seamless integration"
-      ],
-      technologies: ["Next.js", "Sass", "React.js", "Postman"]
-    },
-    {
-      title: "MERN Stack Engineer Apprentice",
-      company: "SQI College of ICT",
-      location: "Oyo State, Nigeria",
-      period: "Jul 2023 – Jun 2024",
-      current: false,
-      description: [
-        "Built full-stack applications using MongoDB, Express.js, React.js, and Node.js",
-        "Developed RESTful APIs and responsive UIs with React and Next.js",
-        "Collaborated on projects involving advanced JavaScript, TypeScript, and API integration"
-      ],
-      technologies: ["MERN Stack", "Next.js", "TypeScript", "Axios"]
-    },
-    {
-      title: "Fullstack Engineer",
-      company: "Novy Systems",
-      location: "Nigeria",
-      period: "Jul 2023 – Aug 2023",
-      current: false,
-      description: [
-        "Contributed to backend development using PHP, Laravel, and MySQL for the \"Health Then More\" app",
-        "Managed and optimized a WordPress website, ensuring performance and user experience",
-        "Prepared technical reports documenting system architecture and API specifications"
-      ],
-      technologies: ["PHP", "Laravel", "MySQL", "WordPress"]
-    },
-    {
-      title: "Frontend Developer Intern",
-      company: "Cloudware Technologies",
-      location: "Nigeria",
-      period: "Aug 2022 – May 2023",
-      current: false,
-      description: [
-        "Developed responsive web interfaces using HTML, CSS, Bootstrap, and React",
-        "Taught web design workshops, mentoring interns in creating web projects"
-      ],
-      technologies: ["HTML", "CSS", "JavaScript", "React.js"]
-    }
-  ];
+  const [active, setActive] = useState(0);
+  const exp = experiences[active];
 
   return (
-    <section id="experience" className="py-20 bg-muted/20">
+    <section id="experience" className="bg-secondary/30 py-[clamp(4.5rem,9vw,7.5rem)]">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-accent bg-clip-text text-transparent">
-            Work Experience
+        <Reveal>
+          <p className="section-tag">02 · Experience</p>
+          <h2 className="mt-5 max-w-[16ch] text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.05]">
+            Where I have worked
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            A journey through various roles where I've grown as a developer and contributed to impactful projects
-          </p>
-        </div>
+        </Reveal>
 
-        <div className="space-y-8">
-          {experiences.map((exp, index) => (
-            <Card 
-              key={index} 
-              className="bg-card hover:bg-card/80 border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-card hover:scale-[1.02] group relative overflow-hidden animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+        <Reveal delay={100} className="mt-[clamp(2.2rem,5vw,3.5rem)]">
+          <div className="grid gap-8 md:grid-cols-[230px_1fr]">
+            {/* Company tab list */}
+            <div
+              role="tablist"
+              aria-label="Employers"
+              className="flex shrink-0 gap-1 overflow-x-auto border-b border-border pb-3 md:flex-col md:border-b-0 md:border-l-2 md:pb-0"
             >
-              {exp.current && (
-                <div className="absolute top-0 right-0 bg-gradient-primary text-primary-foreground px-3 py-1 text-xs font-medium rounded-bl-lg">
-                  Current
-                </div>
-              )}
-              
-              <CardHeader className="pb-4">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                  <div>
-                    <CardTitle className="text-xl font-bold text-card-foreground group-hover:text-primary transition-colors duration-300">
-                      {exp.title}
-                    </CardTitle>
-                    <p className="text-lg font-semibold text-primary mt-1">
-                      {exp.company}
-                    </p>
-                  </div>
-                  
-                  <div className="flex flex-col sm:flex-row gap-2 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <CalendarDays className="h-4 w-4" />
-                      {exp.period}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin className="h-4 w-4" />
-                      {exp.location}
-                    </div>
-                  </div>
-                </div>
-              </CardHeader>
-              
-              <CardContent>
-                <ul className="space-y-2 mb-6">
-                  {exp.description.map((item, idx) => (
-                    <li key={idx} className="text-card-foreground/80 leading-relaxed flex items-start gap-2">
-                      <span className="text-primary mt-1.5 text-xs">▪</span>
-                      {item}
+              {experiences.map((ex, i) => (
+                <button
+                  key={ex.company}
+                  role="tab"
+                  aria-selected={active === i}
+                  onClick={() => setActive(i)}
+                  className={`-ml-0.5 shrink-0 whitespace-nowrap rounded-r-lg border-l-2 px-4 py-3 text-left text-sm font-medium transition-all duration-200 md:whitespace-normal ${
+                    active === i
+                      ? "border-accent bg-primary/10 text-accent"
+                      : "border-transparent text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                  }`}
+                >
+                  <span className="block">{ex.company}</span>
+                  {ex.current && (
+                    <span className="mt-0.5 block font-mono text-xs text-primary">● Current</span>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Content panel */}
+            <div className="min-h-[300px] rounded-2xl border border-border bg-card p-7 shadow-card md:p-9" role="tabpanel">
+              <div key={active} className="rise">
+                <h3 className="font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-bold leading-[1.15]">
+                  {exp.role} <span className="text-accent">@ {exp.company}</span>
+                </h3>
+                <p className="mt-2 flex items-center gap-2 font-mono text-sm text-muted-foreground">
+                  <Calendar className="h-3.5 w-3.5" />
+                  {exp.period} · {exp.location}
+                </p>
+
+                <ul className="mt-6 space-y-3">
+                  {exp.bullets.map((b, i) => (
+                    <li key={i} className="flex gap-3 leading-relaxed text-foreground/80">
+                      <ChevronRight className="mt-1 h-4 w-4 flex-none text-primary" />
+                      {b}
                     </li>
                   ))}
                 </ul>
-                
-                <div className="flex flex-wrap gap-2">
-                  {exp.technologies.map((tech, idx) => (
-                    <Badge 
-                      key={idx} 
-                      variant="secondary"
-                      className="bg-secondary/50 hover:bg-primary/20 text-secondary-foreground border border-border/50 transition-colors duration-300"
-                    >
-                      {tech}
-                    </Badge>
+
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {exp.tech.map((t) => (
+                    <span key={t} className="chip">
+                      {t}
+                    </span>
                   ))}
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

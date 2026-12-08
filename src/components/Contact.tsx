@@ -1,183 +1,99 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Github, Linkedin, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const Contact = () => {
-  const contactInfo = [
+  const channels = [
     {
       icon: Mail,
       label: "Email",
       value: "ooludiranayoade@gmail.com",
-      href: "mailto:ooludiranayoade@gmail.com"
+      href: "mailto:ooludiranayoade@gmail.com",
     },
     {
       icon: Phone,
       label: "Phone",
       value: "+234 706 060 1254",
-      href: "tel:+2347060601254"
+      href: "tel:+2347060601254",
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "Oyo State, Nigeria",
-      href: null
-    }
+      value: "Ibadan, Oyo State, Nigeria",
+      href: null,
+    },
   ];
 
-  const socialLinks = [
-    {
-      icon: Github,
-      label: "GitHub",
-      href: "#",
-      description: "Check out my code repositories"
-    },
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      href: "#",
-      description: "Let's connect professionally"
-    },
-    {
-      icon: ExternalLink,
-      label: "Portfolio",
-      href: "#",
-      description: "View my complete portfolio"
-    }
+  const socials = [
+    { icon: Github, label: "GitHub", href: "https://github.com/Oludiran-Ayoade" },
+    { icon: Linkedin, label: "LinkedIn", href: "#" },
+    { icon: Mail, label: "Email", href: "mailto:ooludiranayoade@gmail.com" },
   ];
 
   return (
-    <section id="contact" className="py-20 bg-background">
+    <section id="contact" className="py-[clamp(4.5rem,9vw,7.5rem)]">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-accent bg-clip-text text-transparent">
-            Get In Touch
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready to collaborate on your next project? Let's discuss how we can work together
-          </p>
-        </div>
+        <div className="grid items-center gap-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-2">
+          <Reveal>
+            <p className="section-tag">07 · Contact</p>
+            <h2 className="mt-5 max-w-[14ch] text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05]">
+              Let's build <span className="text-gradient">something.</span>
+            </h2>
+            <p className="mt-5 max-w-[44ch] text-[clamp(1.02rem,1.4vw,1.18rem)] leading-relaxed text-muted-foreground">
+              Open to backend and full-stack roles, freelance projects, and technical
+              collaborations. The fastest way to reach me is email — I usually reply
+              within a day.
+            </p>
+            <a
+              href="mailto:ooludiranayoade@gmail.com"
+              className="mt-8 inline-flex min-h-[50px] items-center gap-2 rounded-full bg-primary px-7 font-bold text-primary-foreground transition-all duration-200 hover:bg-accent hover:shadow-glow-primary active:translate-y-px"
+            >
+              Send an email
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </Reveal>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-semibold mb-6 text-primary">
-                Contact Information
-              </h3>
-              <div className="space-y-4">
-                {contactInfo.map((info, index) => (
-                  <Card 
-                    key={index} 
-                    className="bg-card hover:bg-card/80 border-border/50 hover:border-primary/30 transition-all duration-300 group"
+          <Reveal delay={120}>
+            <div className="rounded-2xl border border-border bg-card p-7 shadow-card">
+              <ul className="divide-y divide-border">
+                {channels.map((c) => (
+                  <li key={c.label} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
+                    <span className="grid h-10 w-10 flex-none place-items-center rounded-lg bg-primary/10 text-primary">
+                      <c.icon className="h-[18px] w-[18px]" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                        {c.label}
+                      </p>
+                      {c.href ? (
+                        <a
+                          href={c.href}
+                          className="mt-0.5 block truncate font-medium text-foreground/90 underline-offset-4 transition-colors hover:text-accent hover:underline"
+                        >
+                          {c.value}
+                        </a>
+                      ) : (
+                        <span className="mt-0.5 block font-medium text-foreground/90">{c.value}</span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex gap-3 border-t border-border pt-6">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    aria-label={s.label}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="grid h-10 w-10 place-items-center rounded-lg border border-border text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-accent"
                   >
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center group-hover:shadow-glow-primary transition-all duration-300">
-                          <info.icon className="h-6 w-6 text-primary-foreground" />
-                        </div>
-                        <div>
-                          <p className="text-sm text-muted-foreground mb-1">
-                            {info.label}
-                          </p>
-                          {info.href ? (
-                            <a 
-                              href={info.href}
-                              className="text-card-foreground hover:text-primary transition-colors duration-300 font-medium"
-                            >
-                              {info.value}
-                            </a>
-                          ) : (
-                            <p className="text-card-foreground font-medium">
-                              {info.value}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                    <s.icon className="h-[18px] w-[18px]" />
+                  </a>
                 ))}
               </div>
             </div>
-
-            {/* Social Links */}
-            <div>
-              <h3 className="text-2xl font-semibold mb-6 text-primary">
-                Let's Connect
-              </h3>
-              <div className="space-y-4">
-                {socialLinks.map((social, index) => (
-                  <Card 
-                    key={index} 
-                    className="bg-card hover:bg-card/80 border-border/50 hover:border-primary/30 transition-all duration-300 group cursor-pointer"
-                  >
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center group-hover:shadow-glow-primary transition-all duration-300">
-                            <social.icon className="h-6 w-6 text-primary-foreground" />
-                          </div>
-                          <div>
-                            <p className="font-medium text-card-foreground group-hover:text-primary transition-colors duration-300">
-                              {social.label}
-                            </p>
-                            <p className="text-sm text-muted-foreground">
-                              {social.description}
-                            </p>
-                          </div>
-                        </div>
-                        <ExternalLink className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Call to Action */}
-          <div className="lg:pl-8">
-            <Card className="bg-gradient-secondary border-border/50 shadow-elegant h-full">
-              <CardContent className="p-8 h-full flex flex-col justify-center">
-                <div className="text-center">
-                  <h3 className="text-3xl font-bold mb-6 text-primary">
-                    Ready to Start a Project?
-                  </h3>
-                  <p className="text-card-foreground/80 mb-8 leading-relaxed">
-                    I'm currently available for freelance work and full-time opportunities. 
-                    Whether you need a full-stack web application, DSA content creation, 
-                    or technical consultation, I'd love to help bring your ideas to life.
-                  </p>
-                  
-                  <div className="space-y-4">
-                    <Button 
-                      size="lg" 
-                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow-primary transition-all duration-300 hover:scale-105"
-                    >
-                      <Mail className="mr-2 h-5 w-5" />
-                      Send me an email
-                    </Button>
-                    
-                    <div className="text-sm text-muted-foreground">
-                      <p>Usually responds within 24 hours</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-12 pt-8 border-t border-border/50">
-                  <div className="grid grid-cols-2 gap-4 text-center">
-                    <div>
-                      <p className="text-2xl font-bold text-primary">2+</p>
-                      <p className="text-sm text-muted-foreground">Years Experience</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-primary">15+</p>
-                      <p className="text-sm text-muted-foreground">Projects Completed</p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

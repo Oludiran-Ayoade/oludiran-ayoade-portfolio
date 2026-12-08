@@ -1,110 +1,83 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Code, Database, Globe, Zap } from "lucide-react";
+import { Code, Database, Layers, Server } from "lucide-react";
+import Reveal from "@/components/Reveal";
+
+const highlights = [
+  {
+    icon: Code,
+    title: "Frontend",
+    description: "React.js, Next.js, TypeScript, HTML/CSS, Sass.",
+  },
+  {
+    icon: Server,
+    title: "Backend",
+    description: "ASP.NET Core, Node.js/Express, C#, PHP/Laravel.",
+  },
+  {
+    icon: Database,
+    title: "Databases",
+    description: "PostgreSQL, MongoDB, MySQL.",
+  },
+  {
+    icon: Layers,
+    title: "Architecture",
+    description: "Clean Architecture, CQRS, Vertical Slice Architecture, REST APIs.",
+  },
+];
 
 const About = () => {
-  const highlights = [
-    {
-      icon: Code,
-      title: "DSA Expert",
-      description: "Creating complex algorithms and data structures content for students and professionals"
-    },
-    {
-      icon: Globe,
-      title: "Full-Stack Development",
-      description: "Building scalable applications with MERN stack, Next.js, and modern technologies"
-    },
-    {
-      icon: Database,
-      title: "Backend Engineering",
-      description: "Experience with Node.js, PHP Laravel, and database optimization"
-    },
-    {
-      icon: Zap,
-      title: "Problem Solver",
-      description: "Optimizing solutions for coding interviews and competitive programming"
-    }
-  ];
-
   return (
-    <section id="about" className="py-20 bg-background">
+    <section id="about" className="py-[clamp(4.5rem,9vw,7.5rem)]">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-accent bg-clip-text text-transparent">
-            About Me
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            I'm a passionate software engineer with a strong background in full-stack development 
-            and algorithm design. Currently creating DSA content at Datacurve while building 
-            innovative web applications.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {highlights.map((item, index) => (
-            <Card 
-              key={index} 
-              className="bg-card hover:bg-card/80 border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-card group animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <CardContent className="p-6 text-center">
-                <div className="mb-4 mx-auto w-16 h-16 bg-gradient-primary rounded-xl flex items-center justify-center group-hover:shadow-glow-primary transition-all duration-300 group-hover:scale-110">
-                  <item.icon className="h-8 w-8 text-primary-foreground" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-card-foreground">
-                  {item.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {item.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center animate-fade-in" style={{ animationDelay: '0.6s' }}>
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
-            <h3 className="text-2xl font-semibold mb-6 text-primary">
-              My Journey
-            </h3>
-            <div className="space-y-4 text-foreground/80">
+        <div className="grid gap-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-[0.95fr_1.05fr]">
+          <Reveal>
+            <p className="section-tag">01 · About</p>
+            <h2 className="mt-5 max-w-[16ch] text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.05]">
+              A builder's mindset, applied to code
+            </h2>
+            <div className="mt-6 max-w-[52ch] space-y-4 text-[1.02rem] leading-relaxed text-muted-foreground">
               <p>
-                With a Civil Engineering background from Covenant University, I transitioned 
-                into software development and discovered my passion for creating digital solutions.
+                I'm a <span className="font-medium text-foreground">Full Stack Developer</span>{" "}
+                with roots in Civil Engineering — structured, methodical, and obsessed with
+                getting things right.
               </p>
               <p>
-                Over the past few years, I've worked across various technologies - from frontend 
-                development with React and Next.js to backend systems with Node.js and PHP Laravel.
+                Currently building robust backend systems at{" "}
+                <span className="font-medium text-accent">Aft Solutions</span>, where I design
+                RESTful APIs using <span className="font-medium text-foreground">ASP.NET Core</span>{" "}
+                with Vertical Slice Architecture, CQRS patterns, and JWT-based auth. I care
+                deeply about code that scales and is easy for the next developer to understand.
               </p>
               <p>
-                Currently, I focus on creating educational DSA content while building full-stack 
-                applications that solve real-world problems.
+                Before that, I spent over a year creating DSA content at Datacurve, helping
+                engineers prepare for coding interviews — and I still love the algorithmic
+                side of the craft.
               </p>
             </div>
-          </div>
-          
-          <div className="relative animate-fade-in-up" style={{ animationDelay: '0.9s' }}>
-            <Card className="bg-gradient-secondary border-border/50 shadow-card hover:shadow-elegant transition-all duration-300 hover:scale-[1.02]">
-              <CardContent className="p-8">
-                <div className="space-y-6">
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground">Experience</span>
-                    <span className="text-primary font-semibold">2+ Years</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground">Projects Completed</span>
-                    <span className="text-primary font-semibold">15+</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground">Technologies Mastered</span>
-                    <span className="text-primary font-semibold">12+</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground">Certifications</span>
-                    <span className="text-primary font-semibold">4</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          </Reveal>
+
+          <div className="lg:pt-16">
+            <ul className="divide-y divide-border border-y border-border">
+              {highlights.map((item, i) => (
+                <Reveal key={item.title} delay={i * 70}>
+                  <li className="group flex items-start gap-5 py-6">
+                    <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-gradient-primary group-hover:text-primary-foreground group-hover:shadow-glow-primary">
+                      <item.icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-bold transition-colors duration-200 group-hover:text-accent">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 leading-relaxed text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </div>
+                    <span className="ml-auto mt-1 font-mono text-sm text-muted-foreground/50">
+                      0{i + 1}
+                    </span>
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

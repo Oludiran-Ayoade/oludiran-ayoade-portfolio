@@ -2,119 +2,98 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Design system: warm near-black brown + gold. Dark-first.
+   Radius rule: cards 16px, controls pill, chips 8px. */
 
 @layer base {
   :root {
-    /* Light Theme - Fresh Emerald & Ocean Design */
-    --background: 0 0% 100%;
-    --foreground: 222 84% 4.9%;
+    --background: 30 33% 4%;          /* #0f0a07 */
+    --foreground: 36 33% 94%;         /* #f5f0e8 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 84% 4.9%;
+    --card: 28 27% 9%;                /* #1c1410 */
+    --card-foreground: 36 33% 94%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 84% 4.9%;
+    --popover: 28 27% 9%;
+    --popover-foreground: 36 33% 94%;
 
-    --primary: 158 64% 52%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 43 52% 54%;            /* gold #c9a84c */
+    --primary-foreground: 30 33% 5%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 26 22% 13%;          /* #2a1f18-ish */
+    --secondary-foreground: 36 33% 94%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 26 22% 13%;
+    --muted-foreground: 30 15% 60%;   /* #a89b8c */
 
-    --accent: 195 96% 53%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 45 65% 52%;             /* bright gold #d4af37 */
+    --accent-foreground: 30 33% 5%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 158 64% 52%;
+    --border: 27 26% 14%;             /* #2a1f18 */
+    --input: 27 26% 14%;
+    --ring: 43 52% 54%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    /* Custom Portfolio Colors - Light */
-    --gradient-primary: linear-gradient(135deg, hsl(158 64% 52%), hsl(195 96% 53%));
-    --gradient-secondary: linear-gradient(135deg, hsl(0 0% 100%), hsl(210 40% 96%));
-    --gradient-accent: linear-gradient(45deg, hsl(195 96% 53%), hsl(158 64% 52%));
-    --gradient-hero: linear-gradient(135deg, hsl(158 64% 52% / 0.1), hsl(195 96% 53% / 0.1));
-    
-    /* Glows and Shadows - Light */
-    --glow-primary: 0 0 30px hsl(158 64% 52% / 0.3);
-    --glow-accent: 0 0 30px hsl(195 96% 53% / 0.3);
-    --shadow-elegant: 0 10px 40px -10px hsl(158 64% 52% / 0.2);
-    --shadow-card: 0 4px 20px -4px hsl(158 64% 52% / 0.1);
+    --gradient-primary: linear-gradient(135deg, hsl(43 55% 52%), hsl(45 68% 55%));
+    --gradient-accent: linear-gradient(100deg, hsl(45 68% 58%), hsl(38 60% 50%));
+    --glow-primary: 0 0 32px -6px hsl(43 52% 54% / .5);
+    --shadow-card: 0 1px 0 hsl(0 0% 100% / .03) inset, 0 24px 50px -26px hsl(30 50% 2% / .9);
 
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5% 26%;
-    --sidebar-primary: 158 64% 52%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 40% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 158 64% 52%;
+    --sidebar-background: 30 33% 4%;
+    --sidebar-foreground: 36 33% 94%;
+    --sidebar-primary: 43 52% 54%;
+    --sidebar-primary-foreground: 30 33% 5%;
+    --sidebar-accent: 26 22% 13%;
+    --sidebar-accent-foreground: 36 33% 94%;
+    --sidebar-border: 27 26% 14%;
+    --sidebar-ring: 43 52% 54%;
   }
 
-  .dark {
-    /* Dark Theme - Emerald & Ocean */
-    --background: 222 84% 4.9%;
-    --foreground: 210 40% 98%;
+  .light {
+    --background: 38 33% 96%;
+    --foreground: 28 35% 10%;
 
-    --card: 225 71% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 40 40% 99%;
+    --card-foreground: 28 35% 10%;
 
-    --popover: 225 71% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 40 40% 99%;
+    --popover-foreground: 28 35% 10%;
 
-    --primary: 158 64% 52%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 42 55% 40%;
+    --primary-foreground: 40 40% 99%;
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 36 25% 91%;
+    --secondary-foreground: 28 35% 10%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 36 25% 91%;
+    --muted-foreground: 30 14% 40%;
 
-    --accent: 195 96% 53%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 43 70% 42%;
+    --accent-foreground: 40 40% 99%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 158 64% 52%;
+    --border: 34 22% 84%;
+    --input: 34 22% 84%;
+    --ring: 42 55% 40%;
 
-    /* Custom Portfolio Colors - Dark */
-    --gradient-primary: linear-gradient(135deg, hsl(158 64% 52%), hsl(195 96% 53%));
-    --gradient-secondary: linear-gradient(135deg, hsl(225 71% 8%), hsl(217 33% 17%));
-    --gradient-accent: linear-gradient(45deg, hsl(195 96% 53%), hsl(158 64% 52%));
-    --gradient-hero: linear-gradient(135deg, hsl(158 64% 52% / 0.1), hsl(195 96% 53% / 0.1));
-    
-    /* Glows and Shadows - Dark */
-    --glow-primary: 0 0 40px hsl(158 64% 52% / 0.4);
-    --glow-accent: 0 0 40px hsl(195 96% 53% / 0.4);
-    --shadow-elegant: 0 10px 40px -10px hsl(158 64% 52% / 0.3);
-    --shadow-card: 0 4px 20px -4px hsl(158 64% 52% / 0.2);
+    --gradient-primary: linear-gradient(135deg, hsl(42 55% 42%), hsl(45 65% 45%));
+    --gradient-accent: linear-gradient(100deg, hsl(42 60% 40%), hsl(36 60% 38%));
+    --glow-primary: 0 0 28px -8px hsl(42 55% 40% / .4);
+    --shadow-card: 0 1px 2px hsl(30 30% 15% / .06), 0 20px 45px -24px hsl(32 35% 30% / .3);
 
-    --sidebar-background: 225 71% 8%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 158 64% 52%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 158 64% 52%;
+    --sidebar-background: 38 33% 96%;
+    --sidebar-foreground: 28 35% 10%;
+    --sidebar-primary: 42 55% 40%;
+    --sidebar-primary-foreground: 40 40% 99%;
+    --sidebar-accent: 36 25% 91%;
+    --sidebar-accent-foreground: 28 35% 10%;
+    --sidebar-border: 34 22% 84%;
+    --sidebar-ring: 42 55% 40%;
   }
 }
 
@@ -123,7 +102,102 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
   }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-[-0.02em];
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / .4);
+  }
+}
+
+@layer components {
+  /* Dot-grid backdrop for the hero */
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--primary) / .16) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 60% 40%, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse 75% 70% at 60% 40%, #000 25%, transparent 75%);
+  }
+
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Rotating circular badge text */
+  .spin-slow {
+    animation: spin-slow 18s linear infinite;
+  }
+
+  /* Section eyebrow: "01 · Label" */
+  .section-tag {
+    @apply inline-flex items-center gap-2.5 font-mono text-[0.82rem] font-medium tracking-[0.14em] text-primary;
+  }
+  .section-tag::after {
+    content: "";
+    @apply h-px w-10 bg-primary/40;
+  }
+
+  /* Flat tech chip */
+  .chip {
+    @apply inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-[0.78rem] text-primary transition-colors duration-200;
+  }
+
+  /* Tech marquee strip */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: clamp(2.4rem, 5vw, 4.5rem);
+    align-items: center;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .word-rise { display: inline-block; animation: rise .8s cubic-bezier(.16, 1, .3, 1) both; }
+  .marquee-track { animation: marquee 44s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .float-soft { animation: float-soft 7s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee-track [data-dup] { display: none; }
+  .spin-slow { animation: none; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
 }

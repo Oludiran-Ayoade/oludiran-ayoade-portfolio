@@ -1,57 +1,70 @@
-import { Github, Linkedin, Mail, Heart } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const links = [
+    { href: "#about", label: "About" },
+    { href: "#experience", label: "Experience" },
+    { href: "#skills", label: "Skills" },
+    { href: "#projects", label: "Projects" },
+    { href: "#contact", label: "Contact" }
+  ];
+
+  const socials = [
+    { icon: Github, label: "GitHub", href: "https://github.com/Oludiran-Ayoade" },
+    { icon: Linkedin, label: "LinkedIn", href: "#" },
+    { icon: Mail, label: "Email", href: "mailto:ooludiranayoade@gmail.com" },
+  ];
+
+  const scrollToSection = (href: string) => {
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-muted/20 border-t border-border/50">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-3 gap-8 items-center">
-          {/* Logo and Description */}
-          <div className="text-center md:text-left">
-            <h3 className="text-xl font-bold bg-gradient-accent bg-clip-text text-transparent mb-2">
-              Olutimileyin Emmanuel
-            </h3>
-            <p className="text-muted-foreground text-sm">
-              Full-Stack Developer & DSA Content Creator
-            </p>
-          </div>
+    <footer className="border-t border-border bg-secondary/30">
+      <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-4 py-10 md:flex-row">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="flex items-center gap-2.5"
+        >
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-gradient-primary font-display text-[0.7rem] font-bold text-primary-foreground">
+            OA
+          </span>
+          <span className="font-display font-bold">Olutimileyin</span>
+        </button>
 
-          {/* Social Links */}
-          <div className="flex justify-center gap-4">
-            <a 
-              href="mailto:ooludiranayoade@gmail.com"
-              className="w-10 h-10 bg-card hover:bg-primary/20 border border-border/50 hover:border-primary/30 rounded-lg flex items-center justify-center transition-all duration-300 hover:shadow-glow-primary group"
+        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Footer">
+          {links.map((link) => (
+            <button
+              key={link.href}
+              onClick={() => scrollToSection(link.href)}
+              className="text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-accent"
             >
-              <Mail className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
-            </a>
-            <a 
-              href="#"
-              className="w-10 h-10 bg-card hover:bg-primary/20 border border-border/50 hover:border-primary/30 rounded-lg flex items-center justify-center transition-all duration-300 hover:shadow-glow-primary group"
-            >
-              <Github className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
-            </a>
-            <a 
-              href="#"
-              className="w-10 h-10 bg-card hover:bg-primary/20 border border-border/50 hover:border-primary/30 rounded-lg flex items-center justify-center transition-all duration-300 hover:shadow-glow-primary group"
-            >
-              <Linkedin className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
-            </a>
-          </div>
+              {link.label}
+            </button>
+          ))}
+        </nav>
 
-          {/* Copyright */}
-          <div className="text-center md:text-right">
-            <p className="text-muted-foreground text-sm flex items-center justify-center md:justify-end gap-1">
-              Made with <Heart className="h-4 w-4 text-red-500" /> © {currentYear}
-            </p>
-          </div>
+        <div className="flex items-center gap-2">
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              aria-label={s.label}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-accent"
+            >
+              <s.icon className="h-4 w-4" />
+            </a>
+          ))}
         </div>
-
-        <div className="mt-8 pt-8 border-t border-border/50 text-center">
-          <p className="text-muted-foreground text-xs">
-            Built with React, TypeScript, and Tailwind CSS
-          </p>
-        </div>
+      </div>
+      <div className="border-t border-border/60">
+        <p className="container mx-auto px-4 py-5 text-center font-mono text-xs text-muted-foreground">
+          &copy; {currentYear} Oludiran-Ayoade Olutimileyin · Ibadan, Nigeria
+        </p>
       </div>
     </footer>
   );
