@@ -1,4 +1,4 @@
-import { ArrowUpRight, Database, Github, Layers, Server } from "lucide-react";
+import { ArrowUpRight, Database, ExternalLink, FolderOpen, Github, Layers, Server } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
 const featuredProject = {
@@ -15,7 +15,7 @@ const featuredProject = {
   ],
 };
 
-const projects = [
+const previewProjects = [
   {
     title: "Open School Field",
     description:
@@ -24,6 +24,9 @@ const projects = [
     github: "https://github.com/Oludiran-Ayoade",
     live: "https://open-school-field-five.vercel.app/",
   },
+];
+
+const projects = [
   {
     title: "NairaRate.ng",
     description:
@@ -175,17 +178,12 @@ const Projects = () => {
           </article>
         </Reveal>
 
-        {/* Other projects — live preview beside each card, alternating sides */}
-        <Reveal delay={80}>
-          <p className="mb-4 mt-14 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Other notable projects
-          </p>
-        </Reveal>
-        <div className="space-y-6">
-          {projects.map((project, i) => (
-            <Reveal key={project.title} delay={i * 60}>
+        {/* Projects with live previews */}
+        <div className="mt-6 space-y-6">
+          {previewProjects.map((project) => (
+            <Reveal key={project.title}>
               <article className="group grid gap-6 rounded-2xl border border-border bg-card p-7 shadow-card transition-colors duration-300 hover:border-primary/50 md:grid-cols-2 md:items-center md:p-8">
-                <div className={i % 2 === 1 ? "md:order-2" : ""}>
+                <div>
                   <h3 className="font-display text-xl font-bold transition-colors group-hover:text-accent md:text-2xl">
                     {project.title}
                   </h3>
@@ -200,32 +198,81 @@ const Projects = () => {
                     ))}
                   </div>
                   <div className="mt-6 flex gap-3">
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-accent hover:shadow-glow-primary"
-                      >
-                        Visit live site
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    )}
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all duration-200 hover:bg-accent hover:shadow-glow-primary"
+                    >
+                      Visit live site
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-accent"
+                    >
+                      <Github className="h-4 w-4" />
+                      Code
+                    </a>
+                  </div>
+                </div>
+                <BrowserPreview live={project.live} title={project.title} />
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Other projects — compact cards */}
+        <Reveal delay={80}>
+          <p className="mb-4 mt-14 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            Other notable projects
+          </p>
+        </Reveal>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {projects.map((project, i) => (
+            <Reveal key={project.title} delay={i * 60}>
+              <article className="group flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-card">
+                <div className="mb-5 flex items-start justify-between">
+                  <FolderOpen className="h-7 w-7 text-primary transition-colors group-hover:text-accent" />
+                  <div className="flex gap-3">
                     {project.github && (
                       <a
                         href={project.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:border-primary hover:text-accent"
+                        className="text-muted-foreground transition-colors hover:text-foreground"
+                        aria-label={`${project.title} on GitHub`}
                       >
-                        <Github className="h-4 w-4" />
-                        Code
+                        <Github className="h-[17px] w-[17px]" />
+                      </a>
+                    )}
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-muted-foreground transition-colors hover:text-foreground"
+                        aria-label={`${project.title} live site`}
+                      >
+                        <ExternalLink className="h-[17px] w-[17px]" />
                       </a>
                     )}
                   </div>
                 </div>
-                <div className={i % 2 === 1 ? "md:order-1" : ""}>
-                  <BrowserPreview live={project.live} title={project.title} />
+                <h3 className="font-display font-semibold transition-colors group-hover:text-accent">
+                  {project.title}
+                </h3>
+                <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {project.description}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-x-3 gap-y-1">
+                  {project.tech.map((t) => (
+                    <span key={t} className="font-mono text-xs text-muted-foreground/70">
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </article>
             </Reveal>
