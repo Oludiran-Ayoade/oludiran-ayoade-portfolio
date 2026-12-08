@@ -17,6 +17,14 @@ const featuredProject = {
 
 const projects = [
   {
+    title: "Open School Field",
+    description:
+      "A school facility marketplace for Oyo State — book school fields and venues for events, sports, and gatherings.",
+    tech: ["React", "TypeScript", "Vite", "Vercel"],
+    github: "https://github.com/Oludiran-Ayoade",
+    live: "https://open-school-field-five.vercel.app/",
+  },
+  {
     title: "NairaRate.ng",
     description:
       "A platform for tracking Nigerian Naira exchange rates across multiple currencies, with real-time comparisons and historical trends.",
