@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight, Database, ExternalLink, FolderOpen, Github, Layers, Server } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
@@ -5,6 +6,7 @@ const featuredProject = {
   title: "OyoBooking NG",
   live: "https://oyobooking.ng",
   role: "Backend Lead",
+  poster: "/preview-oyobooking.jpg",
   description:
     "A premier booking and reservation platform for Ibadan, Oyo State. Architected and engineered the complete backend using ASP.NET Core with Vertical Slice Architecture (VSA) — implementing RESTful APIs, reservation workflows, authentication, and business logic.",
   tech: ["ASP.NET Core", "C#", "VSA", "REST APIs", "MySQL", "EF Core"],
@@ -21,6 +23,7 @@ const previewProjects = [
     description:
       "A school facility marketplace for Oyo State — book school fields and venues for events, sports, and gatherings.",
     tech: ["React", "TypeScript", "Vite", "Vercel"],
+    poster: "/preview-openschoolfield.jpg",
     github: "https://github.com/Oludiran-Ayoade",
     live: "https://open-school-field-five.vercel.app/",
   },
@@ -63,7 +66,9 @@ const projects = [
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
-const BrowserPreview = ({ live, title }: { live: string; title: string }) => (
+const BrowserPreview = ({ live, title, poster }: { live: string; title: string; poster: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
   <div className="relative w-full overflow-hidden rounded-xl border border-border bg-card shadow-card transition-transform duration-500 group-hover:scale-[1.02]">
     <div className="flex items-center gap-2 border-b border-border bg-card px-4 py-3">
       <span className="h-2.5 w-2.5 rounded-full bg-destructive/60" />
@@ -73,13 +78,24 @@ const BrowserPreview = ({ live, title }: { live: string; title: string }) => (
         {host(live)}
       </span>
     </div>
-    <iframe
-      src={live}
-      title={`${title} live preview`}
-      loading="lazy"
-      className="h-[280px] w-full bg-white"
-      sandbox="allow-scripts allow-same-origin allow-forms"
-    />
+    <div className="relative h-[280px] w-full bg-muted">
+      <img
+        src={poster}
+        alt={`${title} homepage preview`}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover object-top"
+      />
+      <iframe
+        src={live}
+        title={`${title} live preview`}
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        className={`absolute inset-0 h-full w-full bg-white transition-opacity duration-700 ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
+        sandbox="allow-scripts allow-same-origin allow-forms"
+      />
+    </div>
     <a
       href={live}
       target="_blank"
@@ -93,7 +109,8 @@ const BrowserPreview = ({ live, title }: { live: string; title: string }) => (
       </span>
     </a>
   </div>
-);
+  );
+};
 
 const Projects = () => {
   return (
@@ -172,7 +189,7 @@ const Projects = () => {
             {/* Live site preview in a browser frame */}
             <div className="relative hidden items-center justify-center border-l border-border bg-background/60 p-8 lg:flex">
               <div className="w-full max-w-sm">
-                <BrowserPreview live={featuredProject.live} title={featuredProject.title} />
+                <BrowserPreview live={featuredProject.live} title={featuredProject.title} poster={featuredProject.poster} />
               </div>
             </div>
           </article>
@@ -218,7 +235,7 @@ const Projects = () => {
                     </a>
                   </div>
                 </div>
-                <BrowserPreview live={project.live} title={project.title} />
+                <BrowserPreview live={project.live} title={project.title} poster={project.poster} />
               </article>
             </Reveal>
           ))}
